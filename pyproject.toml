@@ -2,34 +2,53 @@
 name = "numanpy"
 version = "0.1.1"
 authors = [
-  { name="Siddharth Kulkarni" },
+  { name = "Siddharth Kulkarni" },
 ]
 description = "Python library implementing numerical and simulation methods."
 readme = "README.md"
 requires-python = ">=3.9"
-classifiers = [
-    'Intended Audience :: Science/Research',
-    'Intended Audience :: Developers',
-    'Programming Language :: C',
-    'Programming Language :: Python',
-    'Programming Language :: Python :: 3',
-    'Programming Language :: Python :: 3.11',
-    'Programming Language :: Python :: 3.12',
-    'Programming Language :: Python :: 3.13',
-    'Programming Language :: Python :: 3 :: Only',
-    'Programming Language :: Python :: Implementation :: CPython',
-    'Topic :: Scientific/Engineering',
-    'Operating System :: Microsoft :: Windows',
-    'Operating System :: POSIX',
-    'Operating System :: Unix',
-    'Operating System :: MacOS',
-]
 license = "MIT"
-license-files = ["LICEN[CS]E*"]
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.24",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering",
+]
 
-[tool.setuptools]
-packages = ["numanpy"]  # List all top-level packages
+[project.optional-dependencies]
+notebook = [
+    "ipykernel>=6",
+    "jupyterlab>=4",
+    "matplotlib>=3.7",
+]
+dev = [
+    "build>=1.2",
+    "pytest>=8",
+    "ruff>=0.6",
+]
 
 [project.urls]
 Homepage = "https://github.com/siddharthskulkarni/numanpy"
 Issues = "https://github.com/siddharthskulkarni/numanpy/issues"
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["numanpy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
