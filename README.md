@@ -1,2 +1,2 @@
 # numanpy
-Python library implementing numerical and simulation methods.
+Artisanal Python library of numerical and simulation methods, focusing on (logical) clarity, correctness, and optimality.
